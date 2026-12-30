@@ -1,0 +1,6 @@
+{
+  "name": "CattleCare AI",
+  "description": "Neck-band monitoring platform that detects plastic chewing by free-roaming urban dairy cattle, sounds a buzzer, and alerts the owner — with English and Kannada language support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

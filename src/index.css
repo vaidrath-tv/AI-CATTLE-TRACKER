@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-safe: hsl(var(--safe));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --font-heading: "Bricolage Grotesque", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Bright Morning Sky, Cobalt Indigo & Warm Amber Theme */
+:root {
+  --background: 210 40% 97%;       /* #f4f7fb soft airy morning alabaster */
+  --foreground: 220 42% 16%;       /* #17233a crisp navy-slate text */
+  --card: 0 0% 100%;               /* #ffffff clean frosted card */
+  --card-foreground: 220 42% 16%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 42% 16%;
+  --primary: 221 68% 36%;          /* #1d469a rich cobalt-indigo */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 212 36% 93%;        /* #e6edf6 soft cool surface */
+  --secondary-foreground: 220 42% 18%;
+  --muted: 212 30% 92%;
+  --muted-foreground: 218 20% 36%; /* #49576f accessible muted ink */
+  --accent: 32 88% 45%;            /* #d97c0e warm saffron-amber */
+  --accent-foreground: 0 0% 100%;
+  --safe: 175 68% 32%;             /* #1a8a80 clear teal */
+  --destructive: 2 74% 46%;        /* #cc2724 crisp alert crimson */
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 26% 84%;           /* #ccd6e3 light crisp border */
+  --input: 214 24% 78%;
+  --ring: 221 68% 36%;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+    outline-color: hsl(var(--ring) / 0.45);
+  }
+
+  html {
+    background-color: hsl(var(--background));
+    color-scheme: light;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    font-family: var(--font-body);
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.005em;
+  }
+
+  html[lang="kn"] body {
+    font-family: "Noto Sans Kannada", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.65;
+  }
+
+  html[lang="kn"] h1,
+  html[lang="kn"] h2,
+  html[lang="kn"] h3,
+  html[lang="kn"] h4 {
+    font-family: "Noto Sans Kannada", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.3;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.25);
+    color: hsl(var(--foreground));
+  }
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--primary) / 0.22);
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 0.25rem 0.75rem;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: hsl(var(--primary));
+  backdrop-filter: blur(8px);
+}
+
+.card-soft {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px -8px rgba(23, 35, 58, 0.14);
+}
+
+.glass-panel {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 36px -12px rgba(23, 35, 58, 0.16);
+}
+
+@keyframes bgDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-bg-drift {
+  animation: bgDrift 34s ease-in-out infinite;
+  will-change: transform;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
